@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>掼蛋 - 离线版</title>
+  <script type="module" crossorigin src="/assets/index-hcXTEyup.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DqwYC1KK.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 横屏提示 -->
+    <div id="orientation-tip" class="orientation-tip hidden">
+      <div class="orientation-content">
+        <div class="phone-icon">📱</div>
+        <p>请将手机横屏以获得最佳游戏体验</p>
+      </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="game-container" class="game-container">
+      <!-- 顶部信息栏 -->
+      <div class="top-bar">
+        <div class="level-info">
+          <span class="label">当前级牌:</span>
+          <span id="current-level" class="value">2</span>
+        </div>
+        <div class="team-info">
+          <div class="team team-a">
+            <span class="team-name">我方</span>
+            <span id="team-a-level" class="team-level">2</span>
+          </div>
+          <div class="vs">VS</div>
+          <div class="team team-b">
+            <span class="team-name">对方</span>
+            <span id="team-b-level" class="team-level">2</span>
+          </div>
+        </div>
+        <div class="game-info">
+          <span id="game-status">准备开始</span>
+        </div>
+      </div>
+
+      <!-- 牌桌区域 -->
+      <div class="table-area">
+        <!-- 对家 (上方) -->
+        <div id="player-top" class="player-position player-top">
+          <div class="avatar">
+            <div class="avatar-img">🤖</div>
+            <div class="avatar-name">对家AI</div>
+            <div class="avatar-role">队友</div>
+          </div>
+          <div class="card-count">
+            <span class="count">27</span>
+            <span class="label">张</span>
+          </div>
+        </div>
+
+        <!-- 出牌区域 (中心) -->
+        <div id="play-area" class="play-area">
+          <div class="last-play-info">
+            <span id="last-player-name"></span>
+            <span id="last-play-type"></span>
+          </div>
+          <div id="played-cards" class="played-cards"></div>
+        </div>
+
+        <!-- 左家 -->
+        <div id="player-left" class="player-position player-left">
+          <div class="avatar">
+            <div class="avatar-img">🤖</div>
+            <div class="avatar-name">左家AI</div>
+            <div class="avatar-role">对手</div>
+          </div>
+          <div class="card-count">
+            <span class="count">27</span>
+            <span class="label">张</span>
+          </div>
+        </div>
+
+        <!-- 右家 -->
+        <div id="player-right" class="player-position player-right">
+          <div class="avatar">
+            <div class="avatar-img">🤖</div>
+            <div class="avatar-name">右家AI</div>
+            <div class="avatar-role">对手</div>
+          </div>
+          <div class="card-count">
+            <span class="count">27</span>
+            <span class="label">张</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部玩家区域 -->
+      <div id="player-bottom" class="player-bottom">
+        <div class="player-info">
+          <div class="avatar">
+            <div class="avatar-img">👤</div>
+            <div class="avatar-name">玩家</div>
+            <div class="avatar-role">我方</div>
+          </div>
+        </div>
+        <div class="hand-area">
+          <div id="hand-cards" class="hand-cards"></div>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-play" class="btn btn-primary" disabled>出牌</button>
+          <button id="btn-pass" class="btn btn-secondary" disabled>不要</button>
+          <button id="btn-hint" class="btn btn-hint" disabled>提示</button>
+        </div>
+      </div>
+
+      <!-- 进贡/还贡弹窗 -->
+      <div id="tribute-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3 id="tribute-title">进贡</h3>
+          <p id="tribute-desc">请选择一张最大的牌进贡</p>
+          <div id="tribute-cards" class="tribute-cards"></div>
+          <button id="btn-confirm-tribute" class="btn btn-primary">确认</button>
+        </div>
+      </div>
+
+      <!-- 游戏结束弹窗 -->
+      <div id="gameover-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3 id="gameover-title">本局结束</h3>
+          <div id="gameover-result" class="gameover-result"></div>
+          <div class="gameover-buttons">
+            <button id="btn-next-game" class="btn btn-primary">下一局</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 开始界面 -->
+      <div id="start-screen" class="start-screen">
+        <div class="start-content">
+          <h1>🃏 掼蛋</h1>
+          <p class="subtitle">经典四人扑克游戏</p>
+          <div class="rules-summary">
+            <p>两副牌 | 四人结对 | 升级对抗</p>
+          </div>
+          <button id="btn-start" class="btn btn-start">开始游戏</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
