@@ -201,6 +201,12 @@ export class Renderer {
       // 出牌
       this.playArea.showPlayedCards(data.cards, data.type, player.name);
       this.playerAvatar.updateCardCount(data.player, player.getCardCount());
+
+      // 如果是人类玩家出牌，从手牌UI中移除已出的牌
+      if (player.isHuman) {
+        const playedCardIds = data.cards.map(c => c.id);
+        this.handCards.removePlayedCards(playedCardIds);
+      }
     }
 
     // 更新按钮状态
